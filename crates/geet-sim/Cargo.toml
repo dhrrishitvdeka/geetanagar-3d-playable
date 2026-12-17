@@ -1,0 +1,13 @@
+[package]
+name = "geet-sim"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+geet-data = { path = "../geet-data" }
+geet-world = { path = "../geet-world" }
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rustc-hash.workspace = true
+dirs.workspace = true

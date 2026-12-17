@@ -1,0 +1,18 @@
+[package]
+name = "geet-render"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+geet-data = { path = "../geet-data" }
+geet-world = { path = "../geet-world" }
+geet-sim = { path = "../geet-sim" }
+wgpu.workspace = true
+winit.workspace = true
+glam.workspace = true
+bytemuck.workspace = true
+image.workspace = true
+pollster.workspace = true
+anyhow.workspace = true
+log.workspace = true
+gltf = "1.4"

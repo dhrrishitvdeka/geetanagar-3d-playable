@@ -1,19 +1,31 @@
-node_modules/
-.pnpm-store/
-dist/
-pipeline/tiles_cache/
-*.log
-vendor/
+# Rust build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+*.exe
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python caches and temporary capture outputs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+tools/geet_reconstruct/frames/
+tools/geet_reconstruct/output/
 screenshots/
 
-# only the game goes to GitHub: research, pipeline and notes stay local
-pipeline/
-docs/
-NOTES.md
-plan.md
-TASKS.md
-vite.verify.config.js
-.claude/
+# Logs and local environment/backup files
+*.log
 .env
 .env.*
 *.local
+data_orig_backup/
+*.zip
+*.bak

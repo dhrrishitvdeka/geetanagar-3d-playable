@@ -1,0 +1,25 @@
+[package]
+name = "geet-app"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "geetanagar-3d"
+path = "src/main.rs"
+
+[dependencies]
+geet-data = { path = "../geet-data" }
+geet-world = { path = "../geet-world" }
+geet-sim = { path = "../geet-sim" }
+geet-audio = { path = "../geet-audio" }
+geet-render = { path = "../geet-render" }
+wgpu.workspace = true
+winit.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+egui-winit.workspace = true
+pollster.workspace = true
+glam.workspace = true
+anyhow.workspace = true
+log.workspace = true
+env_logger.workspace = true

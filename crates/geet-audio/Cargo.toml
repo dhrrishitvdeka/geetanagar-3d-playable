@@ -1,0 +1,12 @@
+[package]
+name = "geet-audio"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = ["audio-output"]
+audio-output = ["dep:cpal"]
+
+[dependencies]
+cpal = { workspace = true, optional = true }
+log.workspace = true

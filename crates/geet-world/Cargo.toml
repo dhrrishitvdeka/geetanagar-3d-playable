@@ -1,0 +1,12 @@
+[package]
+name = "geet-world"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+geet-data = { path = "../geet-data" }
+glam.workspace = true
+bytemuck.workspace = true
+rayon.workspace = true
+rustc-hash.workspace = true
+serde.workspace = true

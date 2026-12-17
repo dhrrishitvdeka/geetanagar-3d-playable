@@ -1,20 +1,216 @@
 {
   "_about": "Landmarks verified on Google Maps (place pins, 2026-10-15) that geo.json's traced labels lack. x,y are local metres (x = (lon-91.79)*99910, y = (lat-26.1735)*110800). Appended to GEO.labels at load.",
   "items": [
-    { "t": "Alakh Niranjan Shiv Mandir", "x": -510, "y": 318, "k": "lm", "src": "maps" },
-    { "t": "Shiv Mandir", "x": -315, "y": 251, "k": "lm", "src": "maps" },
-    { "t": "Sai Baba And Shiv Mandir", "x": -150, "y": -321, "k": "lm", "src": "maps" },
-    { "t": "Sri Sri Bura Gosai Than", "x": -746, "y": 42, "k": "lm", "src": "maps" },
-    { "t": "Hatigarh Sarbojanin Namghar", "x": -729, "y": 93, "k": "lm", "src": "maps" },
-    { "t": "Sarbojonin Namghar", "x": -100, "y": 115, "k": "lm", "src": "maps" },
-    { "t": "Akanir Namghar", "x": 433, "y": -125, "k": "lm", "src": "maps" },
-    { "t": "Geetanagar LP School", "x": -68, "y": 16, "k": "lm", "src": "maps" },
-    { "t": "Adarsh Hindi Vidyalaya", "x": -524, "y": 341, "k": "lm", "src": "maps" },
-    { "t": "Bhaskar Nagar L.P. School", "x": -700, "y": 315, "k": "lm", "src": "maps" },
-    { "t": "Sparsh High & Day Care", "x": 6, "y": -41, "k": "lm", "src": "maps" },
-    { "t": "SBI ATM", "x": -340, "y": -78, "k": "lm", "src": "maps" }
+    {
+      "t": "Alakh Niranjan Shiv Mandir",
+      "x": -510,
+      "y": 318,
+      "k": "lm",
+      "src": "maps"
+    },
+    {
+      "t": "Shiv Mandir",
+      "x": -315,
+      "y": 251,
+      "k": "lm",
+      "src": "maps"
+    },
+    {
+      "t": "Sai Baba And Shiv Mandir",
+      "x": -150,
+      "y": -321,
+      "k": "lm",
+      "src": "maps"
+    },
+    {
+      "t": "Sri Sri Bura Gosai Than",
+      "x": -746,
+      "y": 42,
+      "k": "lm",
+      "src": "maps"
+    },
+    {
+      "t": "Hatigarh Sarbojanin Namghar",
+      "x": -729,
+      "y": 93,
+      "k": "lm",
+      "src": "maps"
+    },
+    {
+      "t": "Sarbojonin Namghar",
+      "x": -100,
+      "y": 115,
+      "k": "lm",
+      "src": "maps"
+    },
+    {
+      "t": "Akanir Namghar",
+      "x": 433,
+      "y": -125,
+      "k": "lm",
+      "src": "maps"
+    },
+    {
+      "t": "Geetanagar LP School",
+      "x": -68,
+      "y": 16,
+      "k": "lm",
+      "src": "maps"
+    },
+    {
+      "t": "Adarsh Hindi Vidyalaya",
+      "x": -524,
+      "y": 341,
+      "k": "lm",
+      "src": "maps"
+    },
+    {
+      "t": "Bhaskar Nagar L.P. School",
+      "x": -700,
+      "y": 315,
+      "k": "lm",
+      "src": "maps"
+    },
+    {
+      "t": "Sparsh High & Day Care",
+      "x": 6,
+      "y": -41,
+      "k": "lm",
+      "src": "maps"
+    },
+    {
+      "t": "SBI ATM",
+      "x": -340,
+      "y": -78,
+      "k": "lm",
+      "src": "maps"
+    },
+    {
+      "t": "Zoo Road Tiniali",
+      "x": -1253.7,
+      "y": 209.1,
+      "k": "main"
+    },
+    {
+      "t": "RG Baruah Rd (Zoo Road)",
+      "x": -1135.0,
+      "y": -440.0,
+      "k": "main"
+    },
+    {
+      "t": "Assam State Zoo & Botanical Garden",
+      "x": -927.8,
+      "y": -1138.2,
+      "k": "lm"
+    },
+    {
+      "t": "Shraddhanjali Kanan",
+      "x": -1085.1,
+      "y": -1005.1,
+      "k": "lm"
+    },
+    {
+      "t": "Central Mall",
+      "x": -1058.3,
+      "y": -893.3,
+      "k": "lm"
+    },
+    {
+      "t": "Exotica Greens",
+      "x": -1109.9,
+      "y": -914.8,
+      "k": "lm"
+    },
+    {
+      "t": "Spanish Garden",
+      "x": -1013.5,
+      "y": -1158.4,
+      "k": "lm"
+    },
+    {
+      "t": "S.K. Hazarika College",
+      "x": -928.2,
+      "y": -1230.0,
+      "k": "lm"
+    },
+    {
+      "t": "Narikalbari",
+      "x": -960.0,
+      "y": -320.0,
+      "k": "main"
+    },
+    {
+      "t": "Ambikagiri Nagar",
+      "x": -722.7,
+      "y": -485.6,
+      "k": "main"
+    },
+    {
+      "t": "Geetanagar Police Station",
+      "x": -920.8,
+      "y": -85.0,
+      "k": "lm"
+    },
+    {
+      "t": "KGMT Multispeciality Hospital",
+      "x": -855.4,
+      "y": -172.0,
+      "k": "lm"
+    },
+    {
+      "t": "Bharalu River",
+      "x": -1310.8,
+      "y": -878.7,
+      "k": "lm"
+    },
+    {
+      "t": "Dr. Nitin Dutta Eye Hospital",
+      "x": -1118.4,
+      "y": -650.3,
+      "k": "lm"
+    },
+    {
+      "t": "LKRB Namghar",
+      "x": -1517.0,
+      "y": -512.7,
+      "k": "lm"
+    },
+    {
+      "t": "Alak Niranjan Shiv Mandir",
+      "x": -492.0,
+      "y": 324.8,
+      "k": "lm"
+    },
+    {
+      "t": "Mother Teresa Rd Flyover",
+      "x": -1120.0,
+      "y": -95.0,
+      "k": "road"
+    },
+    {
+      "t": "Bhaskar Nagar Road",
+      "x": -1180.0,
+      "y": -180.0,
+      "k": "road"
+    },
+    {
+      "t": "Rajgarh Link Road",
+      "x": -1380.0,
+      "y": -480.0,
+      "k": "road"
+    },
+    {
+      "t": "LKRB Path",
+      "x": -1460.0,
+      "y": -540.0,
+      "k": "road"
+    }
   ],
   "_corrections": {
-    "View point": { "x": 78.0, "y": 199.1, "src": "maps place pin 26.1752971, 91.7907812" }
+    "View point": {
+      "x": 78.0,
+      "y": 199.1,
+      "src": "maps place pin 26.1752971, 91.7907812"
+    }
   }
 }
