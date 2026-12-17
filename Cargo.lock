@@ -941,7 +941,7 @@ dependencies = [
 
 [[package]]
 name = "geet-app"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "anyhow",
  "egui",
@@ -962,7 +962,7 @@ dependencies = [
 
 [[package]]
 name = "geet-audio"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "cpal",
  "log",
@@ -970,7 +970,7 @@ dependencies = [
 
 [[package]]
 name = "geet-data"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "base64 0.22.1",
  "glam",
@@ -983,7 +983,7 @@ dependencies = [
 
 [[package]]
 name = "geet-render"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -1001,7 +1001,7 @@ dependencies = [
 
 [[package]]
 name = "geet-sim"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "dirs",
  "geet-data",
@@ -1014,7 +1014,7 @@ dependencies = [
 
 [[package]]
 name = "geet-world"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "bytemuck",
  "geet-data",
