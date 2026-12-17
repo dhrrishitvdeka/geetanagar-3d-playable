@@ -1,95 +1,83 @@
-# Geetanagar 3D: the game
+# Geetanagar 3D (Native Rust + wgpu)
 
-A walk-around 3D game set in Geetanagar, a neighbourhood of Guwahati, Assam. Walk Mother Teresa Rd from Hatigarh Chariali to the
-mandir, drink lal sah at Bina Baideu's stall, kick a ball about with the kids on the field, and dance the Rongali Bihu in the
-evening. Built with three.js and Vite using procedural geometry, synthesised sound, and attributed external assets. See [CREDITS.md](CREDITS.md) for recorded sources and outstanding provenance checks.
+A native Windows 11 3D open-world game reconstructing the Geetanagar, Narikalbari, Ambikagiri Nagar, Hatigarh, and Zoo Road (RG Baruah Road) corridor in Guwahati, Assam. Built as a 6-crate Rust workspace using `wgpu` (DX12/Vulkan), `winit`, `egui`, `rayon`, and `cpal`.
 
-## Run it
+## World Coverage and Data
 
-You need [Node.js](https://nodejs.org) 20.19+ or 22.12+ (Node 24 LTS is also supported).
+- **Corridor**: Unified `2.05 km x 1.70 km` (`3.49 sq km`) terrain spanning Geetanagar, Narikalbari hills, Zoo Road and Mother Teresa Road Flyovers, Bharalu River, Shraddhanjali Kanan, Zoo Road (RG Baruah Road), and the Assam State Zoo edge.
+- **Terrain and Urban Ground**: `431 x 361` 5 m Copernicus GLO-30 DEM (`data/terrain.json`) with a 4 m urban proximity field separating weathered concrete/paver commercial aprons and residential yards from protected greens (Geetanagar Field, Shraddhanjali Kanan, Assam State Zoo) and red-ochre laterite hill cuts.
+- **Buildings (7 Guwahati Archetypes)**: `4,316` base footprints (`data/geo.json`) merged with `data/footprint_fixes.json` into `4,356` active buildings (regularized for crisp architectural corners, 0 self-intersections, 0 micro-edges, 0 acute spikes, and guaranteed interior roof apexes), classified into 7 regional archetypes: `1,630` Residential RCC, `1,032` Assam-Type Ekra (plinth, dark teak framing, veranda, corrugated GI tin roof), `785` RCC Apartments (3D cantilevered balconies, rooftop mumty rooms, brick-stand Sintex tanks), `607` Bazaar Mixed-Use (multi-bay ribbed rolling shutters, protruding signboard fascias, sloped awnings), `152` Unfinished RCC (exposed running-bond red brick + concrete frame/column stubs), `130` Zoo Road Plazas (curtain-wall glass + ACP spandrels + rooftop HVAC penthouses), and `20` Landmarks, plus `592` detached residential compound walls with open gate pillars.
+- **Live OSM Shops and Architectural DNA**: `data/shops.json` (`425` real Guwahati POIs: `411` live OpenStreetMap nodes/ways + `14` landmarks) and `data/building_dna.json` (`415` schema-verified building DNA profiles alongside `data/buildings_overrides.json` and `data/storefront_profiles.json`).
+- **Indian/Guwahati Roads, Footpaths, and Street Furniture**: `666` road segments (`data/roads.json`), `16,011` raised interlocking paver-block footpath segments (Guwahati yellow-ochre and charcoal checkered pavers on major corridors, terracotta-and-grey on secondary roads, terracotta curb border, alternating painted kerb stones), `12,020` precast *nalla* drain slab covers with recessed drainage slots, `5,822` GMC blue-and-white tubular steel pedestrian guardrail bays (`7,313` posts), `709` yellow-and-black intersection corner bollards, `179` tarpaulin/umbrella-shaded roadside *sah* (tea) and *tamul-pan* stalls with plastic stools, `346` blue/green GMC dustbins, `14,792` lane markings (white dashed lanes, white edge lines, double-yellow centerlines), `438` deduplicated junctions (`172` major intersections with paved aprons, stop bars, and zebra crossings), battered hillside retaining walls, Zoo Road and Mother Teresa Road flyovers, and detailed landmarks.
+- **GPU-Skinned PBR Characters and 19-Clip Skeletal Animation**:
+  - Dedicated glTF 2.0 GPU-skinned renderer (`crates/geet-render/src/character.rs`, `crates/geet-render/src/shaders/character.wgsl`) with 65-bone armatures (`assets/characters/bodies/{male,female}.glb`), embedded sRGB albedo and linear normal maps for body, eyes, and eyebrows, plus 6 rigid head-attached hair/beard styles (`assets/characters/hair/hair.glb`).
+  - 19-clip skeletal animation state machine (`assets/characters/animations/anims.glb`) with smooth TRS/SLERP crossfading, velocity-synced gait, per-NPC phase offsets, distance-tiered animation LOD (`0-22 m`, `22-60 m`, `60 m+`), instanced draw batching, animated 2-cascade shadow rendering, and skeletally animated scooter/two-wheeler riders.
+  - Deterministic FNV-1a `look_seed` appearance diversity across regional Guwahati archetypes (Assamese *mekhela chador* / saree, kurta + *gamosa* scarf, school uniforms, office commuters, Assam Police khaki/reflective vests, football kids, and elders).
+- **Living Guwahati Ecosystem and Autonomous AI**:
+  - **Bird Ecosystem**: `48` birds on Medium (`24` Low / `80` High) across 4 species (Pigeons, Mynas, House Crows, and thermal-soaring Black Kites) with per-flock Boids steering, ground foraging, proximity scatter-to-flight, banked turns, and animated wing motion.
+  - **Street Animals and Wildlife**: `42` animals on Medium (`22` Low / `63` High) including street dogs (with Pori), grazing Indian cows, hillside goat herds, and Assam Rhesus Macaques around Assam State Zoo, Geetanagar Mandir, and hill trees.
+  - **Autonomous Footpath and Bazaar NPCs**: `18` named quest/shop NPCs, `15` residents, `22` street/bazaar *adda* chat pairs, and `80` ambient pedestrians on Medium (`42` Low / `136` High) with footpath-preferring steering, oncoming vehicle and personal-space avoidance, bazaar browsing and tea-stall *adda* pauses, and time-of-day activity weighting.
+- **Tropical Vegetation**: `28,500` instances on Medium (`14,546` Low / `51,931` High) covering dense Assam State Zoo and hillside canopy, flowering Krishnachura/Gulmohar and Sonaru trees, residential areca/betel-nut palms (*tamul gach*), Bharalu River riparian groves, and avenue shade trees.
 
-On Windows, double-click `run.bat`: it installs dependencies on the first run and opens the game in its own browser window on the
-laptop's dedicated GPU. Or by hand:
+## Workspace Crates
 
-```
-npm install
-npm run dev        # then open http://localhost:5173/game.html
-npm run build      # static build in dist/
-npm test           # gameplay, collision and development-server regression checks
-```
-
-Add `?autostart` to the address to skip the title menu, or `?fps` for a frame-rate readout that names the GPU in use.
-`http://localhost:5173/` is the free-roam explorer of the same map.
-
-## What's in it
-
-- **The neighbourhood.** About 1,750 buildings from the real footprints: long traced blocks are split into rows of separate
-  houses, side walls carry their own small windows, vents and balconies, and 3-6 storey flats line Mother Teresa Rd. Shopfronts
-  with bilingual English and Assamese signboards, compound walls and gates with bougainvillea, posters and painted ads, DTH
-  dishes and washing on the roofs, the field with its high mast, the Children's Park, the mandir, the namghars and the View
-  point on the hill.
-- **The road.** Mother Teresa Rd as it is on the ground: raised slab footpaths with black-and-white kerbs that step down at the
-  ends, railings that open at shopfronts, gates and the crossings, a median with gaps where people cross, a speed breaker by the
-  field, potholes and repair patches, and cable tangles on the lane poles.
-- **People who live there.** Women in mekhela sador (a straight mekhela with tucked pleats, a woven red border, the sador over
-  the left shoulder, muga and pat silk with a sheen, and gold bangles and a flower in the hair for Bihu), men with gamosas,
-  chappals on everyone's feet. Shopkeepers behind their counters, hawkers calling out, regulars who leave their gates in the morning
-  to catch the bus, go to school or do the shopping, and come home in the evening. Elders sit at the namghar for the evening
-  kirtan. Walkers keep to the footpath, wait for a gap in the traffic, stop to watch the football and remember if you bump them.
-- **Friendships.** Talk to people every day, help them and bring them things they like: they greet you by name, give you a
-  discount and the odd present. The journal keeps track of everyone you have met.
-- **Quests.** Dadu's morning tea, a lost ball and a football match, flowers for the puja, a dog called Pori, a photo walk,
-  parcel runs, a hunt for gamosas, and the Rongali Bihu chapter (wear a mekhela sador or a dhoti and kurta and join the dance).
-- **Traffic.** Hatchbacks, sedans, SUVs, Activa- and Splendor-style two-wheelers with their riders, CNG autos, totos, city buses
-  that stop at the bus stand, Tata Aces and cycle-rickshaws.
-- **Sound.** Synthesised in the browser: temple bells, conch shells at dawn and dusk, pressure cookers at lunchtime, school
-  bells, kirtan, the tea stall, horns and the dhol.
-- **A day.** The clock runs from 6:30 am to 6 pm, and the town changes with it: the morning rush, the quiet midday heat, the
-  busy evening. Exposure follows the sun, and the green hills around Guwahati fade into the haze on the horizon.
+- `crates/geet-data`: Loads `geo.json`, `footprint_fixes.json`, `terrain.json`, `roads.json`, `landmarks.json`, `shops.json`, `buildings_overrides.json`, `building_dna.json`, `storefront_profiles.json`, `road_features.json`, and `cls.png`.
+- `crates/geet-world`: Parallel (`rayon`) `100 m x 100 m` sector-chunked mesh builder for terrain, 7-archetype buildings, compound walls, interlocking-paver footpaths, precast drains, GMC guardrails, roadside stalls, intersections, retaining walls, flyovers, waterways, landmarks, vegetation, and `ColliderGrid` spatial hashing.
+- `crates/geet-sim`: Player movement and collision (walk + 3D fly mode + coyote-time jump), A* navigation graph, autonomous footpath/bazaar NPC AI with deterministic `look_seed` traits, 9-class Guwahati traffic with two-wheeler riders, Boids bird ecosystem (`birds.rs`), street animals and macaques (`animals.rs`), football, collectibles, and 11 quests.
+- `crates/geet-audio`: Lock-free 48 kHz procedural DSP audio engine (time-of-day Guwahati ambience and 18 spatialized SFX voices).
+- `crates/geet-render`: `wgpu` DX12/Vulkan renderer with Cook-Torrance GGX PBR, procedural surface shaders (interlocking beveled paver blocks, weathered Assam plaster + monsoon damp streaks, running-bond red brick + mortar, corrugated rolling shutters, eave-aligned rusted GI tin, multi-pane 3D parallax windows, dappled leaf-cluster foliage normals, aggregate asphalt), GPU-skinned PBR character rendering (`character.rs`, `shaders/character.wgsl`), dynamic instancing (`dynamic.rs` for vehicles, animals, macaques, animated birds, and fallback props), 2-cascade normal-offset shadow maps with 6-plane light-frustum culling, `96 m x 96 m` spatial cell instance culling, linear `Rgba16Float` HDR, dual-pass Gaussian bloom, and ACES Filmic tone mapping.
+- `crates/geet-app`: `winit` + `egui` desktop entrypoint with title screen, HUD, minimap, quest journal, inventory, dialogue, graphics quality selector, and pause menu.
 
 ## Controls
 
-| Keys | Action |
-|---|---|
-| `W` `A` `S` `D` / arrows | Move, relative to the camera |
-| Mouse (click the view first) | Look; the wheel zooms |
-| `Shift` | Sprint (uses stamina) |
-| `C` / `Ctrl` | Crouch |
-| `Space` | Jump |
-| `E` / `F` | Talk, interact, get off a vehicle |
-| `V` | First person on or off |
-| `M` `J` `I` / `Tab` | Map, journal, inventory |
-| `P` | Photo |
+| Input | Action |
+| :--- | :--- |
+| `W A S D` / Arrow keys | Move |
+| `Mouse` | Look around |
+| `Shift` | Sprint (or fast fly in Fly mode) |
+| `Space` | Jump (or ascend in Fly mode) |
+| `C` / `Ctrl` | Crouch (or descend in Fly mode) |
+| `F2` | Toggle Fly / Walk mode |
+| `V` | Toggle First-person / Third-person camera |
+| `E` / `F` | Interact / talk / pick up / mount or dismount vehicle |
+| `M` | Map |
+| `J` | Quest journal |
+| `I` | Inventory |
 | `H` | Help |
-| `Esc` | Pause |
+| `P` | Photo capture |
+| `F3` | Toggle performance HUD |
+| `Esc` | Pause / settings / graphics quality |
 
-On a touch screen the joystick moves and dragging the view looks around.
+## Running and Building
 
-## Layout
+### Prebuilt Windows 11 Binary
+Extract the release archive so `geetanagar-3d.exe`, `data/`, `assets/`, and `run.bat` sit in the same folder, then double-click `run.bat` or `geetanagar-3d.exe`.
 
-| Path | What it is |
-|---|---|
-| `game.html`, `src/game/` | The game: player, people (`npc/`), animals, traffic, quests and content, friendships, HUD, map, sound |
-| `index.html`, `src/main.js` | The free-roam explorer |
-| `src/core/` | Renderer, scene and camera; map data and terrain height |
-| `src/world/` | Terrain, buildings and shopfronts, roads, walls, the field and park, props, vehicles, sky |
-| `src/veg/` | Trees, palms, grass and flowers |
-| `src/render/`, `src/ui/` | Quality presets and batching; walk controls, labels, minimap |
-| `data/` | Map data: footprints, roads, terrain, labels |
-| `public/assets/` | Textures, character and tree models, HDRI |
+### Build From Source
+Requires Rust stable (`1.80+`) and the MSVC Build Tools (`link.exe`) on Windows:
 
-Coordinates are local metres (x east, y north); three.js is y-up, so a map point `(x, y)` at height `h` is `Vector3(x, h, -y)`.
+```bash
+cargo run --release -p geet-app
+```
 
-World accuracy and the street references used for the latest detail pass are recorded in [WORLD_ACCURACY.md](WORLD_ACCURACY.md). Street-level geometry is a reconstruction, with surveyed features separated from procedural detail. Unreadable shop signs are not treated as verified business identities.
+### Render Verification Screenshots
+Generates 7 headless verification PNGs (including street views and a character close-up) into `target/capture_shots/` (override with `GEET_SHOT_DIR`):
 
-Developer screenshot saving is disabled by default. To use the local `/__shot` capture endpoint, set `GEET_SCREENSHOTS=1` before starting the development server. It accepts bounded PNG data URLs from the same origin only.
+```bash
+cargo run --release -p geet-render --example capture_shots
+```
 
-## Credits
+### Run Full Test Suite
+```bash
+cargo test --workspace
+```
 
-Libraries and assets, with their licences, are listed in [CREDITS.md](CREDITS.md). Map footprints were traced for this project
-from map imagery; road names are © OpenStreetMap contributors (ODbL); terrain is from the Copernicus GLO-30 DEM.
+The test suite (`40` unit tests across the workspace: `13` in `geet-world`, `10` in `geet-sim`, `11` in `geet-render`, `5` in `geet-audio`, `1` in `geet-data`) verifies dataset loading, WGSL shader validation via `naga`, glTF 2.0 skeleton/animation loading, SLERP shortest-path and `+Z` orientation math, deterministic character appearance diversity, navigation/traffic/quest simulation, bird flocking and wildlife AI, footpath/bazaar NPC crowd AI, procedural audio DSP, urban ground and intersection invariants, vegetation finiteness, and full-world geometric integrity (0 NaN/Inf vertices, 0 degenerate triangles, 0 overhanging roof triangles, 100% upward roof normals, and 0 floating buildings across all 4,356 buildings).
 
-## Licence
+## Documentation, Reconstruction Tools, and Licensing
 
-The source code is under the [MIT License](LICENSE). It does not cover `data/` or `public/assets/`: each of those keeps the
-licence and terms listed for it in [CREDITS.md](CREDITS.md).
+- [LICENSE](LICENSE): MIT License for the Rust source code.
+- [CREDITS.md](CREDITS.md): Third-party libraries, CC0 asset manifests, and OpenStreetMap / Copernicus DEM attributions.
+- [WORLD_ACCURACY.md](WORLD_ACCURACY.md): Survey references, reconstruction scope, and accuracy limits for `data/`.
+- [assets/LICENSES.md](assets/LICENSES.md) & [assets/licenses/CHARACTER_LICENSES.md](assets/licenses/CHARACTER_LICENSES.md): Full Poly Haven and Quaternius CC0 1.0 asset provenance.
+- [tools/geet_reconstruct/README.md](tools/geet_reconstruct/README.md): Street-level video/GPX reconstruction toolkit for `data/building_dna.json`.
